@@ -2,17 +2,23 @@
   const grid = document.getElementById("projectGrid");
   if (!grid) return;
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  const safeHttpUrl = value => {
+    try { const u = new URL(value); return ["https:", "http:"].includes(u.protocol) ? u.href : null; }
+    catch { return null; }
+  };
   const placeholder = '<div class="projects-empty"><i data-lucide="folder-open"></i><h3>Projects coming soon.</h3><p>Published projects will appear here.</p></div>';
   let projects = [];
   function render(filter = "all") {
     const visible = projects.filter(p => filter === "all" || (p.category || "").toLowerCase() === filter);
     if (!visible.length) { grid.innerHTML = placeholder; window.lucide?.createIcons(); return; }
     grid.innerHTML = visible.map(p => {
-      const media = p.media_url ? (p.media_type === "video"
-        ? '<video src="' + esc(p.media_url) + '" controls preload="metadata"></video>'
-        : '<img src="' + esc(p.media_url) + '" alt="' + esc(p.title) + '" loading="lazy">')
+      const mediaUrl = safeHttpUrl(p.media_url || "");
+      const media = mediaUrl ? (p.media_type === "video"
+        ? '<video src="' + esc(mediaUrl) + '" controls preload="metadata" playsinline></video>'
+        : '<img src="' + esc(mediaUrl) + '" alt="' + esc(p.title) + '" loading="lazy">')
         : '<div class="project-media-fallback" aria-label="Project image unavailable"></div>';
-      const link = p.project_url ? '<a class="project-open" href="' + esc(p.project_url) + '" target="_blank" rel="noopener noreferrer">View project ↗</a>' : "";
+      const projectUrl = safeHttpUrl(p.project_url || "");
+      const link = projectUrl ? '<a class="project-open" href="' + esc(projectUrl) + '" target="_blank" rel="noopener noreferrer">View project ↗</a>' : "";
       return '<article class="project-card"><div class="project-card-media">' + media + '</div><div class="project-card-content"><span class="project-card-category">' + esc(p.category || "Project") + '</span><h3>' + esc(p.title) + '</h3><p>' + esc(p.description || "") + '</p>' + link + '</div></article>';
     }).join("");
     window.lucide?.createIcons();
