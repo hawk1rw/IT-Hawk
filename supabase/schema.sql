@@ -23,7 +23,7 @@ as $$
 $$;
 
 revoke all on function public.is_portfolio_admin() from public;
-grant execute on function public.is_portfolio_admin() to authenticated;
+grant execute on function public.is_portfolio_admin() to anon, authenticated;
 
 create table if not exists public.portfolio_projects (
   id uuid primary key default gen_random_uuid(),
@@ -92,45 +92,18 @@ create policy "Admins can update profile"
 on public.portfolio_profile for update to authenticated
 using (public.is_portfolio_admin()) with check (public.is_portfolio_admin());
 
--- Storage bucket for profile images and project media.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values (
-  'portfolio-media',
-  'portfolio-media',
-  true,
-  104857600,
-  array['image/jpeg','image/png','image/webp','image/gif','video/mp4','video/webm','video/quicktime']
-)
-on conflict (id) do update set
-  public = excluded.public,
-  file_size_limit = excluded.file_size_limit,
-  allowed_mime_types = excluded.allowed_mime_types;
+values ('portfolio-media','portfolio-media',true,104857600,array['image/jpeg','image/png','image/webp','image/gif','video/mp4','video/webm','video/quicktime'])
+on conflict (id) do update set public=excluded.public,file_size_limit=excluded.file_size_limit,allowed_mime_types=excluded.allowed_mime_types;
 
 drop policy if exists "Public can view portfolio media" on storage.objects;
-create policy "Public can view portfolio media"
-on storage.objects for select to anon, authenticated
-using (bucket_id = 'portfolio-media');
-
+create policy "Public can view portfolio media" on storage.objects for select to anon,authenticated using (bucket_id='portfolio-media');
 drop policy if exists "Admins can upload portfolio media" on storage.objects;
-create policy "Admins can upload portfolio media"
-on storage.objects for insert to authenticated
-with check (bucket_id = 'portfolio-media' and public.is_portfolio_admin());
-
+create policy "Admins can upload portfolio media" on storage.objects for insert to authenticated with check (bucket_id='portfolio-media' and public.is_portfolio_admin());
 drop policy if exists "Admins can update portfolio media" on storage.objects;
-create policy "Admins can update portfolio media"
-on storage.objects for update to authenticated
-using (bucket_id = 'portfolio-media' and public.is_portfolio_admin())
-with check (bucket_id = 'portfolio-media' and public.is_portfolio_admin());
-
+create policy "Admins can update portfolio media" on storage.objects for update to authenticated using (bucket_id='portfolio-media' and public.is_portfolio_admin()) with check (bucket_id='portfolio-media' and public.is_portfolio_admin());
 drop policy if exists "Admins can delete portfolio media" on storage.objects;
-create policy "Admins can delete portfolio media"
-on storage.objects for delete to authenticated
-using (bucket_id = 'portfolio-media' and public.is_portfolio_admin());
+create policy "Admins can delete portfolio media" on storage.objects for delete to authenticated using (bucket_id='portfolio-media' and public.is_portfolio_admin());
 
--- ADMIN GRANT:
--- 1. Create your own user in Supabase Dashboard > Authentication > Users.
--- 2. Copy that user's UUID.
--- 3. Run the statement below after replacing the UUID:
--- insert into public.portfolio_admins (user_id)
--- values ('PASTE-YOUR-AUTH-USER-UUID-HERE')
--- on conflict (user_id) do nothing;
+-- After creating your account in Supabase Authentication > Users, copy its UUID and run:
+-- insert into public.portfolio_admins (user_id) values ('YOUR-AUTH-USER-UUID') on conflict do nothing;
