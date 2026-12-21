@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080a14"><title>Portfolio Admin — IT HAWK_RW</title>
+<link rel="stylesheet" href="css/admin.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header class="admin-header"><a href="index.html">← View portfolio</a><strong>IT HAWK_RW <span>ADMIN</span></strong><button id="signOut" hidden>Sign out</button></header>
+<main class="admin-wrap">
+<section class="admin-intro"><p class="eyebrow">PRIVATE WORKSPACE</p><h1>Portfolio manager<span>.</span></h1><p>Sign in with an account that has been granted administrator access in Supabase.</p></section>
+<section class="panel login-panel" id="loginPanel"><h2>Administrator sign in</h2><form id="loginForm"><label>Email<input id="email" type="email" autocomplete="username" required></label><label>Password<input id="password" type="password" autocomplete="current-password" required></label><button class="primary" type="submit">Sign in</button><p class="message" id="loginMessage" role="status"></p></form></section>
+<div id="dashboard" hidden>
+<section class="panel"><div class="panel-head"><div><p class="eyebrow">PROFILE</p><h2>Public profile details</h2></div></div>
+<form id="profileForm" class="form-grid">
+<label>Display name<input id="displayName" maxlength="80" placeholder="IT HAWK_RW"></label>
+<label>Tagline<input id="tagline" maxlength="140" placeholder="Creative Mind. Digital Builder."></label>
+<label>Contact email<input id="contactEmail" type="email"></label>
+<label>WhatsApp link<input id="whatsappUrl" type="url" placeholder="https://wa.me/..."></label>
+<label class="wide">Social links (JSON)<textarea id="socialLinks" rows="4" placeholder='{"GitHub":"https://github.com/your-account"}'></textarea></label>
+<label class="wide">Profile photo<input id="profilePhoto" type="file" accept="image/*"></label>
+<button class="primary" type="submit">Save profile</button><p class="message" id="profileMessage" role="status"></p>
+</form></section>
+<section class="panel"><div class="panel-head"><div><p class="eyebrow">PORTFOLIO</p><h2>Add or edit a project</h2></div></div>
+<form id="projectForm" class="form-grid">
+<input id="projectId" type="hidden">
+<label>Project title<input id="projectTitle" maxlength="120" required></label>
+<label>Category<select id="projectCategory"><option value="websites">Websites</option><option value="design">Design</option><option value="video">Video</option></select></label>
+<label class="wide">Description<textarea id="projectDescription" rows="3" maxlength="1000"></textarea></label>
+<label>Project link (optional)<input id="projectUrl" type="url" placeholder="https://"></label>
+<label>Image or video file<input id="projectMedia" type="file" accept="image/*,video/mp4,video/webm,video/quicktime"></label>
+<label class="check"><input id="projectPublished" type="checkbox" checked> Publish project on website</label>
+<div class="actions wide"><button class="primary" type="submit">Save project</button><button class="secondary" type="button" id="resetProject">Clear form</button><p class="message" id="projectMessage" role="status"></p></div>
+</form></section>
+<section class="panel"><div class="panel-head"><div><p class="eyebrow">CONTENT</p><h2>Existing projects</h2></div><button class="secondary" id="refreshProjects">Refresh</button></div><div id="adminProjects" class="admin-projects"><p>Loading projects…</p></div></section>
+</div>
+<p class="global-message" id="globalMessage" role="status"></p>
+</main>
+<script src="js/config.js"></script><script src="js/admin.js"></script>
+</body></html>
