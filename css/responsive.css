@@ -141,3 +141,40 @@
   .menu-toggle { width: 43px; height: 43px; }
   .nav-links { left: 12px; right: 12px; }
 }
+
+
+/* Signature hero — responsive refinement */
+@media (max-width: 1100px) {
+  .hero-layout { grid-template-columns: minmax(0, 1fr) minmax(330px, .85fr); gap: 28px; }
+  .hero h1 { font-size: clamp(54px, 6.5vw, 72px); }
+  .hero-visual { min-height: 455px; }
+  .profile-frame { width: min(330px, 78%); }
+  .card-code { left: -8px; }
+  .card-design { right: -8px; }
+}
+@media (max-width: 820px) {
+  .hero { min-height: auto; padding: 72px 0 30px; }
+  .hero-layout { grid-template-columns: 1fr; gap: 22px; }
+  .hero-copy { max-width: 680px; }
+  .hero h1 { font-size: clamp(56px, 10vw, 78px); }
+  .hero-visual { min-height: 440px; margin-top: 0; }
+  .profile-frame { width: min(315px, 62%); }
+  .hero-bottom { margin-top: 25px; }
+}
+@media (max-width: 560px) {
+  .hero { padding: 58px 0 25px; }
+  .hero-copy .eyebrow { margin-bottom: 21px; padding: 8px 10px; font-size: 8px; }
+  .hero h1 { font-size: clamp(46px, 12vw, 63px); line-height: 1.02; }
+  .hero-intro { margin: 20px 0 23px; font-size: 14px; }
+  .hero-actions .button { min-height: 49px; padding-inline: 15px; }
+  .hero-meta { gap: 8px; margin-top: 25px; }
+  .hero-meta span { padding: 7px 9px; font-size: 9px; }
+  .hero-visual { min-height: 365px; }
+  .profile-frame { width: min(255px, 68%); }
+  .profile-initials { font-size: 82px; }
+  .orbit-a { width: 335px; height: 220px; }
+  .orbit-b { width: 305px; height: 275px; }
+  .card-code { top: 47px; left: -3px; }
+  .card-design { right: -3px; bottom: 48px; }
+  .visual-caption { font-size: 6px; }
+}
