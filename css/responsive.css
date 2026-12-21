@@ -178,3 +178,30 @@
   .card-design { right: -3px; bottom: 48px; }
   .visual-caption { font-size: 6px; }
 }
+
+
+/* About & skills — responsive editorial layout */
+@media (max-width: 820px) {
+  .about-topline { margin-bottom: 28px; }
+  .about-showcase { grid-template-columns: 1fr; gap: 26px; padding-bottom: 55px; }
+  .about-heading-wrap { gap: 23px; }
+  .about-display-title { font-size: clamp(54px, 10vw, 76px); }
+  .about-copy { max-width: 650px; }
+  .about-skill-groups { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .skill-group:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .about-topline { align-items: flex-start; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+  .about-index { font-size: 8px; }
+  .about-showcase { gap: 22px; padding-bottom: 40px; }
+  .about-display-title { font-size: clamp(45px, 12vw, 62px); }
+  .about-signature { gap: 10px; }
+  .signature-mark { width: 38px; height: 38px; }
+  .about-copy .lead { font-size: 19px; }
+  .about-copy p:not(.lead) { font-size: 12px; }
+  .capability-heading { align-items: flex-start; flex-direction: column; gap: 6px; }
+  .about-skill-groups { grid-template-columns: 1fr; gap: 10px; }
+  .skill-group, .skill-group:last-child { grid-column: auto; min-height: 0; padding: 20px; }
+  .skill-group h3 { margin-top: 16px; }
+  .skill-group > p { min-height: 0; }
+}
