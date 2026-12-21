@@ -97,3 +97,47 @@
   .card-code { left: -4px; }
   .card-design { right: -4px; }
 }
+
+/* Premium header responsive behavior */
+@media (max-width: 1100px) and (min-width: 821px) {
+  .nav-links { gap: 3px; padding: 5px; }
+  .nav-links > a:not(.nav-cta) { padding-inline: 11px; font-size: 11px; }
+  .nav-cta { padding-inline: 14px; }
+}
+@media (max-width: 820px) {
+  .site-header { height: 74px; }
+  .navbar { gap: 16px; }
+  .brand { font-size: 22px; }
+  .nav-links {
+    top: calc(100% + 10px);
+    left: 18px;
+    right: 18px;
+    gap: 4px;
+    padding: 12px;
+    border: 1px solid rgba(167,139,250,.2);
+    border-radius: 18px;
+    background: rgba(10,12,25,.98);
+    box-shadow: 0 24px 60px rgba(0,0,0,.48), 0 0 35px rgba(104,75,190,.10);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+  }
+  .nav-links > a:not(.nav-cta) {
+    justify-content: flex-start;
+    min-height: 46px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 11px;
+    font-size: 13px;
+  }
+  .nav-links > a:not(.nav-cta).active {
+    background: linear-gradient(90deg, rgba(139,92,246,.2), rgba(80,217,232,.07));
+    box-shadow: inset 2px 0 var(--purple-bright);
+  }
+  .nav-cta { min-height: 46px; margin: 8px 0 0; border-radius: 12px; }
+}
+@media (max-width: 560px) {
+  .site-header { height: 70px; }
+  .brand { font-size: 21px; }
+  .menu-toggle { width: 43px; height: 43px; }
+  .nav-links { left: 12px; right: 12px; }
+}
