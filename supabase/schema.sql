@@ -105,5 +105,20 @@ create policy "Admins can update portfolio media" on storage.objects for update 
 drop policy if exists "Admins can delete portfolio media" on storage.objects;
 create policy "Admins can delete portfolio media" on storage.objects for delete to authenticated using (bucket_id='portfolio-media' and public.is_portfolio_admin());
 
+
+-- Explicit API-role privileges (RLS policies above still enforce row access).
+grant usage on schema public to anon, authenticated;
+grant select on public.portfolio_projects to anon, authenticated;
+grant select, insert, update, delete on public.portfolio_projects to authenticated;
+grant select on public.portfolio_profile to anon, authenticated;
+grant insert, update on public.portfolio_profile to authenticated;
+grant execute on function public.is_portfolio_admin() to anon, authenticated;
+
+-- Keep common public gallery queries efficient as the portfolio grows.
+create index if not exists portfolio_projects_public_sort_idx
+  on public.portfolio_projects (published, sort_order, created_at desc);
+create index if not exists portfolio_projects_created_idx
+  on public.portfolio_projects (created_at desc);
+
 -- After creating your account in Supabase Authentication > Users, copy its UUID and run:
 -- insert into public.portfolio_admins (user_id) values ('YOUR-AUTH-USER-UUID') on conflict do nothing;
