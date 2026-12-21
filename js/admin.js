@@ -17,7 +17,7 @@
   async function showSession(session){
     if(!session){loginPanel.hidden=false;dashboard.hidden=true;signOut.hidden=true;return;}
     const allowed=await isAdmin(session.user);
-    if(!allowed){await client.auth.signOut();loginPanel.hidden=false;dashboard.hidden=true;signOut.hidden=true;say("loginMessage","This account has not been granted portfolio administrator access.");return;}
+    if(!allowed){loginPanel.hidden=false;dashboard.hidden=true;signOut.hidden=false;say("loginMessage","This account has not been granted portfolio administrator access. Sign out and use an approved administrator account.");return;}
     loginPanel.hidden=true;dashboard.hidden=false;signOut.hidden=false;
     await Promise.all([loadProfile(),loadProjects()]);
   }
