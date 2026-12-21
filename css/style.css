@@ -299,3 +299,139 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 @media (min-width: 821px) {
   .nav-links { margin-left: auto; }
 }
+
+
+/* =========================================
+   SIGNATURE HERO — IT HAWK_RW
+========================================= */
+.hero {
+  min-height: min(790px, calc(100svh - 88px));
+  padding-top: 76px;
+  padding-bottom: 36px;
+  background:
+    linear-gradient(rgba(140,153,190,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(140,153,190,.025) 1px, transparent 1px),
+    radial-gradient(ellipse at 12% 18%, rgba(111,76,205,.15), transparent 38%),
+    radial-gradient(ellipse at 88% 65%, rgba(27,155,177,.10), transparent 34%);
+  background-size: 58px 58px, 58px 58px, auto, auto;
+}
+.hero-layout {
+  grid-template-columns: minmax(0, 1.08fr) minmax(390px, .92fr);
+  gap: clamp(38px, 6vw, 88px);
+}
+.hero-copy { max-width: 650px; }
+.hero-copy .eyebrow {
+  width: fit-content;
+  margin-bottom: 27px;
+  padding: 9px 13px;
+  border: 1px solid rgba(99,230,180,.19);
+  border-radius: 999px;
+  background: rgba(99,230,180,.045);
+  color: #b6c6c5;
+  font-size: 9px;
+  letter-spacing: .16em;
+}
+.hero h1 {
+  max-width: 760px;
+  font-size: clamp(58px, 6.5vw, 88px);
+  line-height: .99;
+  letter-spacing: -.078em;
+  text-wrap: balance;
+}
+.hero h1 span {
+  display: inline-block;
+  padding-bottom: .08em;
+  background-image: linear-gradient(105deg, #b69cff 5%, #8c78ef 48%, #65e0e7 100%);
+}
+.hero-intro {
+  max-width: 535px;
+  margin-top: 28px;
+  font-size: 16px;
+  line-height: 1.9;
+}
+.hero-intro strong { color: #fff; }
+.hero-actions { gap: 12px; }
+.hero-actions .button { min-height: 54px; padding-inline: 23px; border-radius: 12px; }
+.hero-actions .button-primary {
+  background: linear-gradient(112deg, #8659ed, #6544ce 72%, #5143b8);
+  box-shadow: 0 12px 34px rgba(105,72,211,.27), inset 0 1px rgba(255,255,255,.18);
+}
+.hero-actions .button-primary:hover { box-shadow: 0 16px 42px rgba(105,72,211,.4), inset 0 1px rgba(255,255,255,.2); }
+.hero-actions .button-ghost {
+  border-color: rgba(176,188,221,.2);
+  background: rgba(255,255,255,.035);
+}
+.hero-meta {
+  gap: 22px;
+  margin-top: 38px;
+  color: #a0abc1;
+}
+.hero-meta span {
+  padding: 8px 11px;
+  border: 1px solid rgba(173,184,218,.10);
+  border-radius: 8px;
+  background: rgba(255,255,255,.025);
+}
+.hero-visual {
+  min-height: 510px;
+  isolation: isolate;
+}
+.hero-visual::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 390px;
+  height: 390px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(115,82,218,.2), rgba(41,173,190,.06) 48%, transparent 72%);
+  filter: blur(12px);
+}
+.profile-frame {
+  width: min(365px, 78%);
+  padding: 9px;
+  border-radius: 190px 190px 32px 32px;
+  border-color: rgba(178,157,255,.5);
+  background: linear-gradient(145deg, rgba(170,143,255,.28), rgba(80,217,232,.08) 58%, rgba(255,255,255,.025));
+  box-shadow: 0 35px 110px rgba(0,0,0,.42), 0 0 55px rgba(123,88,226,.13), inset 0 0 30px rgba(139,92,246,.1);
+  transform: rotate(1.2deg);
+  transition: transform .5s var(--ease), box-shadow .5s var(--ease);
+}
+.hero-visual:hover .profile-frame {
+  transform: rotate(0deg) translateY(-5px);
+  box-shadow: 0 42px 120px rgba(0,0,0,.48), 0 0 70px rgba(123,88,226,.19), inset 0 0 30px rgba(139,92,246,.12);
+}
+.profile-placeholder {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 28%, rgba(159,128,255,.27), transparent 42%),
+    linear-gradient(155deg, #202744, #101526 68%, #111c2a);
+}
+.profile-placeholder::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255,255,255,.11), transparent 24%, transparent 72%, rgba(80,217,232,.07));
+  pointer-events: none;
+}
+.profile-placeholder img { position: relative; z-index: 1; }
+.profile-initials { font-size: 112px; text-shadow: 0 8px 36px rgba(139,92,246,.25); }
+.profile-placeholder small { position: relative; z-index: 1; }
+.visual-orbit { opacity: .9; }
+.orbit-a { width: 470px; height: 295px; border-color: rgba(157,125,255,.28); }
+.orbit-b { width: 415px; height: 385px; border-color: rgba(80,217,232,.2); }
+.floating-card {
+  padding: 14px 17px;
+  border-color: rgba(173,184,218,.2);
+  border-radius: 15px;
+  background: rgba(15,20,38,.88);
+  box-shadow: 0 20px 50px rgba(0,0,0,.34), inset 0 1px rgba(255,255,255,.06);
+}
+.card-code { top: 82px; left: -20px; }
+.card-design { right: -17px; bottom: 84px; }
+.visual-caption { bottom: 0; color: #8994ad; }
+.hero-bottom { margin-top: 40px; }
+@media (min-width: 1400px) {
+  .hero-layout { gap: 100px; }
+}
